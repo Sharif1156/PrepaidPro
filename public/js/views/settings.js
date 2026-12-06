@@ -668,12 +668,16 @@ export function renderSettings(ctx) {
         icon('alert', { size: 18 }),
         h('div', {}, h('strong', {}, t('settings.disclaimer')), t('settings.disclaimerBody')),
       ),
-      h('p', { class: 'small faint' }, t('footer.disclaimer')),
     ),
     footer: h(
       'div',
-      { class: 'row', style: { justifyContent: 'space-between' } },
-      h('span', {}, `© ${new Date().getFullYear()} PrepaidPro · MIT`),
+      { class: 'row', style: { justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' } },
+      h(
+        'a',
+        { class: 'ghost-link', href: 'https://github.com/Sharif1156/PrepaidPro', target: '_blank', rel: 'noreferrer noopener' },
+        icon('external', { size: 14 }),
+        `Open source · MIT · ${new Date().getFullYear()}`,
+      ),
       h('span', { class: 'faint' }, 'Made for DESCO & NESCO customers'),
     ),
   });
