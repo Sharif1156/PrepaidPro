@@ -637,12 +637,6 @@ export function renderSettings(ctx) {
         h(
           'div',
           { class: 'kv-item' },
-          h('dt', {}, t('settings.api')),
-          h('dd', {}, demoMode ? 'Demo' : t('settings.liveActive')),
-        ),
-        h(
-          'div',
-          { class: 'kv-item' },
           h('dt', {}, t('settings.openSource')),
           h(
             'dd',
