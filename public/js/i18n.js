@@ -314,10 +314,10 @@ const en = {
   'settings.openSource': 'Source code',
   'settings.privacy': 'Privacy',
   'settings.privacyDesc':
-    'Meter numbers and snapshots stay in this browser. The server only relays requests to the utility portal and keeps a short-lived cache in memory.',
+    'Your meter data stays in this browser.',
   'settings.disclaimer': 'Disclaimer',
   'settings.disclaimerBody':
-    'PrepaidPro is an independent open-source project. It is not affiliated with, endorsed by, or operated by DESCO, NESCO or the Government of Bangladesh. Figures come from public utility portals and may lag behind your physical meter. Always confirm with your meter before making a payment decision.',
+    'Independent project, not affiliated with DESCO or NESCO. Always confirm with your meter before paying.',
   'settings.api': 'Data source',
   'settings.apiDesc': 'This build reads {mode}.',
   'settings.apiLive': 'the official DESCO and NESCO customer portals',
@@ -779,10 +779,10 @@ const bn = {
   'settings.openSource': 'সোর্স কোড',
   'settings.privacy': 'গোপনীয়তা',
   'settings.privacyDesc':
-    'মিটার নম্বর ও স্ন্যাপশট এই ব্রাউজারেই থাকে। সার্ভার শুধু ইউটিলিটি পোর্টালে রিকোয়েস্ট পাঠায় এবং অল্প সময়ের জন্য মেমোরিতে ক্যাশ রাখে।',
+    'মিটারের তথ্য এই ব্রাউজারেই থাকে।',
   'settings.disclaimer': 'দাবিত্যাগ',
   'settings.disclaimerBody':
-    'PrepaidPro একটি স্বাধীন ওপেন সোর্স প্রকল্প। এটি ডেসকো, নেসকো বা বাংলাদেশ সরকারের সাথে সম্পর্কিত, অনুমোদিত বা পরিচালিত নয়। তথ্য সরকারি পোর্টাল থেকে আসে এবং আপনার মিটারের চেয়ে পিছিয়ে থাকতে পারে। টাকা দেওয়ার আগে সবসময় মিটারে যাচাই করুন।',
+    'স্বাধীন প্রকল্প, DESCO বা NESCO এর সাথে সম্পর্কিত নয়। টাকা দেওয়ার আগে মিটারে যাচাই করুন।',
   'settings.api': 'ডেটা সোর্স',
   'settings.apiDesc': 'এই বিল্ডে ব্যবহার হচ্ছে {mode}।',
   'settings.apiLive': 'সরকারি ডেসকো ও নেসকো কাস্টমার পোর্টাল',
