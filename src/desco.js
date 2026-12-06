@@ -593,6 +593,16 @@ export async function requestRealtimeBalance(accountNo) {
   }
   realtimeLast.set(account, Date.now());
   const index = indexKeys(toObject(result));
+  // The portal answers 200 even when it refuses, with a status such as
+  // DAILY_LIMIT_REACHED; only SUCCESS carries a fresh balance.
+  const status = pickString(index, ['status']);
+  if (status && status !== 'SUCCESS') {
+    throw new AppError(
+      'REALTIME_REFUSED',
+      pickString(index, ['message']) || 'The portal did not allow a live meter reading right now.',
+      { status: 409, retryable: false, details: { portalStatus: status } },
+    );
+  }
   const balance = pickNumber(index, BALANCE_KEYS);
   if (balance === null) {
     throw new AppError('REALTIME_REFUSED', 'The meter did not send a balance. Try again later.', { status: 409, retryable: false });
