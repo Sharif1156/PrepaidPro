@@ -88,88 +88,7 @@ function navigate(route) {
 /* ------------------------------- chrome/nav ------------------------------- */
 
 function renderNav() {
-  const side = document.getElementById('sideNav');
   const tabbar = document.getElementById('tabbar');
-  const meters = state.meters;
-
-  mount(
-    side,
-    h('span', { class: 'nav-label' }, t('nav.section')),
-    ...NAV.map((item) =>
-      h(
-        'button',
-        {
-          class: `nav-item ${currentRoute === item.id ? 'active' : ''}`,
-          type: 'button',
-          'aria-current': currentRoute === item.id ? 'page' : null,
-          onclick: () => {
-            closeSidebar();
-            navigate(item.id);
-          },
-        },
-        icon(item.icon),
-        h('span', {}, t(item.label)),
-      ),
-    ),
-    h('div', { class: 'divider', style: { margin: '12px 4px' } }),
-    h(
-      'button',
-      {
-        class: 'nav-item',
-        type: 'button',
-        onclick: () => openAddMeter(),
-      },
-      icon('plus'),
-      h('span', {}, t('nav.addMeter')),
-    ),
-    meters.length
-      ? h(
-          'div',
-          { class: 'stack', style: { gap: '2px', marginTop: '6px' } },
-          h(
-            'span',
-            { class: 'nav-label' },
-            t('meters.count', { count: meters.length }),
-          ),
-          ...meters.map((meter) =>
-            h(
-              'button',
-              {
-                class: `nav-item ${meter.id === state.activeMeterId ? 'active' : ''}`,
-                type: 'button',
-                style: { fontSize: '13px' },
-                onclick: () => {
-                  const changed = state.activeMeterId !== meter.id;
-                  setActiveMeter(meter.id);
-                  closeSidebar();
-                  navigate('dashboard');
-                  // Selecting a meter must also fetch that meter's balance,
-                  // otherwise the dashboard keeps showing the previous one.
-                  if (changed || !runtime.account) loadActive();
-                },
-              },
-              h('span', {
-                style: {
-                  width: '8px',
-                  height: '8px',
-                  borderRadius: '50%',
-                  background:
-                    meter.provider === 'desco' ? 'var(--accent)' : 'var(--violet)',
-                  boxShadow:
-                    meter.id === state.activeMeterId ? '0 0 10px currentColor' : 'none',
-                  flex: '0 0 auto',
-                },
-              }),
-              h(
-                'span',
-                { style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } },
-                meter.label || `${meter.provider.toUpperCase()} · ${meter.accountNo}`,
-              ),
-            ),
-          ),
-        )
-      : null,
-  );
 
   mount(
     tabbar,
@@ -189,8 +108,11 @@ function renderNav() {
   );
 }
 
+// The sidebar's mini-meter preview was removed along with the sidebar itself
+// (replaced by the Dashboard's own meter switcher); this is now a harmless no-op.
 function renderMiniMeter() {
   const container = document.getElementById('miniMeter');
+  if (!container) return;
   const meter = activeMeter();
   if (!meter) {
     mount(
@@ -1028,34 +950,11 @@ const ctx = {
   navigateToMeters: () => navigate('meters'),
 };
 
-/* --------------------------------- sidebar -------------------------------- */
-
-function openSidebar() {
-  const scrim = document.getElementById('scrim');
-  document.querySelector('.sidebar')?.classList.add('open');
-  if (scrim) {
-    scrim.hidden = false;
-    scrim.classList.remove('blur'); // keep the drawer sharp
-    scrim.onclick = closeSidebar;
-  }
-  document.getElementById('menuBtn')?.setAttribute('aria-expanded', 'true');
-  document.body.classList.add('drawer-open');
-}
-
-function closeSidebar() {
-  document.querySelector('.sidebar')?.classList.remove('open');
-  const scrim = document.getElementById('scrim');
-  if (scrim) scrim.hidden = true;
-  document.getElementById('menuBtn')?.setAttribute('aria-expanded', 'false');
-  document.body.classList.remove('drawer-open');
-}
-
 /* ---------------------------------- boot ---------------------------------- */
 
 function bindEvents() {
   window.addEventListener('hashchange', () => {
     currentRoute = parseRoute();
-    closeSidebar();
     renderChrome();
     renderView();
     if (currentRoute === 'meters') loadAllSummaries();
@@ -1063,11 +962,6 @@ function bindEvents() {
 
   document.getElementById('refreshBtn')?.addEventListener('click', () => refresh(true));
   document.getElementById('avatarBtn')?.addEventListener('click', () => navigate('settings'));
-  document.getElementById('menuBtn')?.addEventListener('click', () => {
-    const sidebar = document.querySelector('.sidebar');
-    if (sidebar?.classList.contains('open')) closeSidebar();
-    else openSidebar();
-  });
 
   window.addEventListener('online', () => {
     toast(t('status.live'), 'Connection restored');
@@ -1088,10 +982,6 @@ function bindEvents() {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && document.querySelector('.sidebar.open')) {
-      closeSidebar();
-      return;
-    }
     if (event.altKey || event.metaKey || event.ctrlKey) return;
     const target = event.target;
     if (target instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;

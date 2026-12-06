@@ -11,6 +11,56 @@ import {
 import { barChart, chartDims } from '../charts.js';
 import { openRechargeDetail } from './rechargeDetail.js';
 import { forecastBalance, monthToDate, rechargePattern, riskLevel } from '../lib/forecast.js';
+import { openAddMeterModal, openEditMeterModal } from './meters.js';
+
+/** Top-of-dashboard bar: switch between meters, add a new one, or edit the current one. */
+function meterSwitcher(ctx, meter) {
+  const { t, state } = ctx;
+  const meters = state.meters;
+
+  return h(
+    'div',
+    { class: 'meter-switcher' },
+    h(
+      'div',
+      { class: 'meter-switcher-row' },
+      ...meters.map((item) =>
+        h(
+          'button',
+          {
+            class: `meter-chip ${item.id === state.activeMeterId ? 'active' : ''}`,
+            type: 'button',
+            onclick: () => {
+              if (item.id === state.activeMeterId) return;
+              ctx.setActiveMeter(item.id);
+              ctx.go('dashboard');
+              ctx.loadActive();
+            },
+          },
+          h('span', {
+            class: 'meter-chip-dot',
+            style: { background: item.provider === 'desco' ? 'var(--accent)' : 'var(--violet)' },
+          }),
+          h('span', { class: 'meter-chip-label' }, item.label || `${item.provider.toUpperCase()} · ${item.accountNo}`),
+        ),
+      ),
+      h(
+        'button',
+        { class: 'meter-chip add', type: 'button', onclick: () => openAddMeterModal(ctx) },
+        icon('plus', { size: 14 }),
+        t('meters.add'),
+      ),
+    ),
+    meter
+      ? h(
+          'button',
+          { class: 'btn sm ghost meter-edit-btn', type: 'button', onclick: () => openEditMeterModal(ctx, meter) },
+          icon('pencil', { size: 13 }),
+          t('meters.edit'),
+        )
+      : null,
+  );
+}
 
 const PORTALS = {
   desco: 'https://prepaid.desco.org.bd/customer',
@@ -607,7 +657,9 @@ function dashboardSkeleton() {
 export function renderDashboard(ctx) {
   const { account, meter, error } = ctx;
   if (!meter) return h('div');
-  if (!account) return error ? fullErrorCard(ctx) : dashboardSkeleton();
+  if (!account) {
+    return h('div', {}, meterSwitcher(ctx, meter), error ? fullErrorCard(ctx) : dashboardSkeleton());
+  }
 
   const threshold = meter.threshold ?? ctx.state.settings.threshold;
   const forecast = forecastBalance(account, { threshold });
@@ -615,6 +667,7 @@ export function renderDashboard(ctx) {
   return h(
     'div',
     {},
+    meterSwitcher(ctx, meter),
     ...noticeBanners(ctx),
     ...statusBanners(ctx, account),
     h(

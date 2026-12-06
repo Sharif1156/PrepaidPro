@@ -301,7 +301,7 @@ function meterCard(ctx, meter) {
 }
 
 /** Change a meter's nickname and low-balance limit. The account number itself never changes. */
-function openEditMeterModal(ctx, meter) {
+export function openEditMeterModal(ctx, meter) {
   const { t } = ctx;
   const nameInput = h('input', { class: 'input', maxlength: '48', value: meter.label || '', placeholder: t('meters.labelHint'), autocomplete: 'off' });
   const limitInput = h('input', { class: 'input', type: 'number', min: '0', step: '50', value: String(meter.threshold ?? ctx.state.settings.threshold) });
