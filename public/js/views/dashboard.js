@@ -13,43 +13,42 @@ import { openRechargeDetail } from './rechargeDetail.js';
 import { forecastBalance, monthToDate, rechargePattern, riskLevel } from '../lib/forecast.js';
 import { openAddMeterModal, openEditMeterModal } from './meters.js';
 
-/** Top-of-dashboard bar: switch between meters, add a new one, or edit the current one. */
+/** Top-of-dashboard bar: one meter picker (only the selected meter is shown), plus Add and Edit. */
 function meterSwitcher(ctx, meter) {
   const { t, state } = ctx;
   const meters = state.meters;
+  const label = (item) => item.label || `${item.provider.toUpperCase()} · ${item.accountNo}`;
+
+  const select = h(
+    'select',
+    {
+      class: 'meter-select',
+      'aria-label': t('meters.title'),
+      onchange: (event) => {
+        const id = event.currentTarget.value;
+        if (id === state.activeMeterId) return;
+        ctx.setActiveMeter(id);
+        ctx.go('dashboard');
+        ctx.loadActive();
+      },
+    },
+    ...meters.map((item) =>
+      h(
+        'option',
+        { value: item.id, selected: item.id === state.activeMeterId ? 'selected' : null },
+        label(item),
+      ),
+    ),
+  );
 
   return h(
     'div',
     { class: 'meter-switcher' },
+    h('div', { class: 'meter-select-wrap' }, icon('gauge', { size: 16 }), select),
     h(
-      'div',
-      { class: 'meter-switcher-row' },
-      ...meters.map((item) =>
-        h(
-          'button',
-          {
-            class: `meter-chip ${item.id === state.activeMeterId ? 'active' : ''}`,
-            type: 'button',
-            onclick: () => {
-              if (item.id === state.activeMeterId) return;
-              ctx.setActiveMeter(item.id);
-              ctx.go('dashboard');
-              ctx.loadActive();
-            },
-          },
-          h('span', {
-            class: 'meter-chip-dot',
-            style: { background: item.provider === 'desco' ? 'var(--accent)' : 'var(--violet)' },
-          }),
-          h('span', { class: 'meter-chip-label' }, item.label || `${item.provider.toUpperCase()} · ${item.accountNo}`),
-        ),
-      ),
-      h(
-        'button',
-        { class: 'meter-chip add', type: 'button', onclick: () => openAddMeterModal(ctx) },
-        icon('plus', { size: 14 }),
-        t('meters.add'),
-      ),
+      'button',
+      { class: 'icon-btn meter-add-btn', type: 'button', 'aria-label': t('meters.add'), title: t('meters.add'), onclick: () => openAddMeterModal(ctx) },
+      icon('plus', { size: 18 }),
     ),
     meter
       ? h(
