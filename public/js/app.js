@@ -159,21 +159,28 @@ function renderMiniMeter() {
   );
 }
 
-/** Show the person's own logo (if they added one) in the menu and the avatar button. */
+/** Show the person's own logo (image or short video) in the menu and the avatar button. */
 function applyLogo() {
   const logo = state.settings.logo;
+  const isVideo = Boolean(logo) && logo.startsWith('data:video/');
+  const media = (cls, size) =>
+    isVideo
+      ? h('video', { class: cls, src: logo, muted: true, loop: true, autoplay: true, playsinline: true, width: size, height: size })
+      : h('img', { class: cls, src: logo, alt: '', width: size, height: size });
   const mark = document.querySelector('.brand-mark');
   const avatar = document.getElementById('avatarBtn');
   if (mark) {
-    mark.querySelector('img.custom-logo')?.remove();
+    mark.querySelector('.custom-logo')?.remove();
     const svg = mark.querySelector('svg');
     if (svg) svg.style.display = logo ? 'none' : '';
-    if (logo) mark.append(h('img', { class: 'custom-logo', src: logo, alt: '', width: 34, height: 34 }));
+    if (logo) mark.append(media('custom-logo', 34));
   }
   if (avatar) {
+    avatar.querySelector('.custom-logo')?.remove();
     avatar.textContent = logo ? '' : 'PP';
     avatar.classList.toggle('has-logo', Boolean(logo));
-    avatar.style.backgroundImage = logo ? `url("${logo}")` : '';
+    avatar.style.backgroundImage = logo && !isVideo ? `url("${logo}")` : '';
+    if (logo && isVideo) avatar.append(media('custom-logo', 38));
   }
 }
 

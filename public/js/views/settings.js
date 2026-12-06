@@ -33,6 +33,40 @@ function segmented(options, current, onSelect) {
   );
 }
 
+/** Video logos (data:video/...) are shown muted and looping; images as before. */
+function logoPreview(src) {
+  const style = { width: '56px', height: '56px', borderRadius: '14px', objectFit: 'cover' };
+  return src.startsWith('data:video/')
+    ? h('video', { src, muted: true, loop: true, autoplay: true, playsinline: true, style })
+    : h('img', { src, alt: '', width: 56, height: 56, style });
+}
+
+function readAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function videoLength(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const video = document.createElement('video');
+    video.preload = 'metadata';
+    video.onloadedmetadata = () => {
+      URL.revokeObjectURL(url);
+      resolve(video.duration);
+    };
+    video.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('unreadable'));
+    };
+    video.src = url;
+  });
+}
+
 export function renderSettings(ctx) {
   const { t, lang, state } = ctx;
   const settings = state.settings;
@@ -64,11 +98,26 @@ export function renderSettings(ctx) {
     ),
   });
 
-  const logoInput = h('input', { type: 'file', accept: 'image/*', hidden: true, id: 'logoInput' });
+  const logoInput = h('input', { type: 'file', accept: 'image/*,video/mp4,video/webm', hidden: true, id: 'logoInput' });
   logoInput.addEventListener('change', async () => {
     const file = logoInput.files?.[0];
     logoInput.value = '';
     if (!file) return;
+    if (file.type.startsWith('video/')) {
+      try {
+        if (file.size > 1_500_000) throw new Error('too large');
+        const seconds = await videoLength(file);
+        if (!(seconds > 0 && seconds <= 15.5)) throw new Error('too long');
+        const logo = await readAsDataUrl(file);
+        updateSettings({ logo });
+        toast(t('settings.logoSaved'));
+        ctx.renderChrome();
+        ctx.renderView();
+      } catch {
+        toast(t('settings.logoVideoLimit'), '', { type: 'error' });
+      }
+      return;
+    }
     try {
       const bitmap = await createImageBitmap(file);
       const size = 128;
@@ -95,7 +144,7 @@ export function renderSettings(ctx) {
       'div',
       { class: 'row', style: { alignItems: 'center', gap: '14px' } },
       settings.logo
-        ? h('img', { src: settings.logo, alt: '', width: 56, height: 56, style: { borderRadius: '14px' } })
+        ? logoPreview(settings.logo)
         : h('span', { class: 'empty-art', style: { width: '56px', height: '56px' } }, icon('image', { size: 24 })),
       logoInput,
       h('button', { class: 'btn', type: 'button', onclick: () => logoInput.click() }, icon('image', { size: 16 }), t('settings.logoChoose')),
@@ -627,6 +676,7 @@ export function renderSettings(ctx) {
         )
       : null,
     demoMode ? null : descoCard,
+    logoCard,
     colorCard,
     h('div', { class: 'grid cols-2', style: { alignItems: 'start' } }, languageCard, alertsCard),
     dataCard,
