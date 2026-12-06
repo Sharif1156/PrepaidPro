@@ -327,7 +327,7 @@ const en = {
   'settings.notifThreshold': 'Alert threshold is {amount}.',
   'settings.resetNotif': 'Reset alert history',
   'settings.aboutBody':
-    'An open-source prepaid meter dashboard for Bangladesh. Built with vanilla JavaScript, no trackers and no third-party scripts.',
+    'Open-source prepaid meter dashboard for Bangladesh.',
   'settings.demoActive': 'Demo mode active',
   'settings.liveActive': 'Live mode',
 
@@ -794,7 +794,7 @@ const bn = {
   'settings.notifThreshold': 'সতর্কতার সীমা {amount}।',
   'settings.resetNotif': 'সতর্কতার ইতিহাস রিসেট',
   'settings.aboutBody':
-    'বাংলাদেশের জন্য একটি ওপেন সোর্স প্রিপেইড মিটার ড্যাশবোর্ড। ভ্যানিলা জাভাস্ক্রিপ্টে তৈরি, কোনো ট্র্যাকার বা তৃতীয় পক্ষের স্ক্রিপ্ট নেই।',
+    'বাংলাদেশের জন্য ওপেন সোর্স প্রিপেইড মিটার ড্যাশবোর্ড।',
   'settings.demoActive': 'ডেমো মোড চালু',
   'settings.liveActive': 'লাইভ মোড',
 

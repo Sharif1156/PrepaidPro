@@ -637,21 +637,6 @@ export function renderSettings(ctx) {
         h(
           'div',
           { class: 'kv-item' },
-          h('dt', {}, t('settings.openSource')),
-          h(
-            'dd',
-            {},
-            h(
-              'a',
-              { class: 'ghost-link', style: { padding: 0 }, href: 'https://github.com/Sharif1156/PrepaidPro', target: '_blank', rel: 'noreferrer noopener' },
-              'github.com/Sharif1156/PrepaidPro',
-              icon('external', { size: 12 }),
-            ),
-          ),
-        ),
-        h(
-          'div',
-          { class: 'kv-item' },
           h('dt', {}, t('settings.privacy')),
           h('dd', {}, h('span', { class: 'small muted' }, t('settings.privacyDesc'))),
         ),
