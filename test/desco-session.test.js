@@ -194,6 +194,7 @@ test('live meter reading returns the balance, then asks to wait', async () => {
   const live = await requestRealtimeBalance('26027256');
   assert.equal(live.balance, 5480.11);
   assert.equal(live.remainingAttempts, 2);
+  assert.equal(live.readingTime, '2026-11-07T11:20:33.000Z');
   await assert.rejects(() => requestRealtimeBalance('26027256'), (error) => error.code === 'REALTIME_COOLDOWN');
 });
 

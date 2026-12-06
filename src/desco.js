@@ -121,6 +121,11 @@ const DATE_PATTERNS = [
 export function parseBdDate(value) {
   if (!value) return null;
   const text = String(value).trim();
+  // Timestamps that carry their own zone (e.g. "2026-11-07T10:51:48.589Z") are exact.
+  if (/^\d{4}-\d{2}-\d{2}T.*(Z|[+-]\d{2}:?\d{2})$/i.test(text)) {
+    const exact = new Date(text);
+    if (!Number.isNaN(exact.getTime())) return exact.toISOString();
+  }
   let match = text.match(DATE_PATTERNS[0]);
   if (match) return `${match[1]}-${match[2]}-${match[3]}T${match[4]}:${match[5]}:${match[6]}+06:00`;
   match = text.match(DATE_PATTERNS[1]);
