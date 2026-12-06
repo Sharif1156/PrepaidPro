@@ -41,6 +41,11 @@ function logoPreview(src) {
     : h('img', { src, alt: '', width: 56, height: 56, style });
 }
 
+/** The longest video the person allowed for the logo: 5, 10 or 15 seconds. */
+function logoSeconds(settings) {
+  return [5, 10, 15].includes(settings.logoSeconds) ? settings.logoSeconds : 15;
+}
+
 function readAsDataUrl(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -107,14 +112,15 @@ export function renderSettings(ctx) {
       try {
         if (file.size > 1_500_000) throw new Error('too large');
         const seconds = await videoLength(file);
-        if (!(seconds > 0 && seconds <= 15.5)) throw new Error('too long');
+        const limit = logoSeconds(ctx.state.settings);
+        if (!(seconds > 0 && seconds <= limit + 0.5)) throw new Error('too long');
         const logo = await readAsDataUrl(file);
         updateSettings({ logo });
         toast(t('settings.logoSaved'));
         ctx.renderChrome();
         ctx.renderView();
       } catch {
-        toast(t('settings.logoVideoLimit'), '', { type: 'error' });
+        toast(t('settings.logoVideoLimit', { sec: logoSeconds(ctx.state.settings) }), '', { type: 'error' });
       }
       return;
     }
@@ -148,6 +154,19 @@ export function renderSettings(ctx) {
         : h('span', { class: 'empty-art', style: { width: '56px', height: '56px' } }, icon('image', { size: 24 })),
       logoInput,
       h('button', { class: 'btn', type: 'button', onclick: () => logoInput.click() }, icon('image', { size: 16 }), t('settings.logoChoose')),
+      h(
+        'div',
+        { class: 'stack', style: { gap: '6px', width: '100%' } },
+        h('span', { class: 'muted small' }, t('settings.logoLength')),
+        segmented(
+          [5, 10, 15].map((sec) => ({ id: sec, label: `${sec}s` })),
+          logoSeconds(settings),
+          (sec) => {
+            updateSettings({ logoSeconds: sec });
+            ctx.renderView();
+          },
+        ),
+      ),
       settings.logo
         ? h(
             'button',
