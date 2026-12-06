@@ -619,7 +619,7 @@ export function renderSettings(ctx) {
           'div',
           { class: 'kv-item' },
           h('dt', {}, t('settings.api')),
-          h('dd', {}, demoMode ? t('settings.demoActive') : t('settings.liveActive')),
+          h('dd', {}, demoMode ? 'Demo' : t('settings.liveActive')),
         ),
         h(
           'div',
@@ -662,19 +662,6 @@ export function renderSettings(ctx) {
   return h(
     'div',
     { class: 'stack' },
-    demoMode
-      ? h(
-          'div',
-          { class: 'alert info' },
-          icon('sparkles', { size: 18 }),
-          h(
-            'div',
-            {},
-            h('strong', {}, t('settings.demoActive')),
-            t('settings.apiDesc', { mode: t('settings.apiDemo') }),
-          ),
-        )
-      : null,
     demoMode ? null : descoCard,
     logoCard,
     colorCard,
