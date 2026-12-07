@@ -308,7 +308,14 @@ function hero(ctx, account, meter, forecast) {
       h(
         'div',
         { class: 'hero-main' },
-        h('p', { class: 'hero-label' }, t('dashboard.balance')),
+        h(
+          'p',
+          { class: 'hero-label' },
+          t('dashboard.balance'),
+          account.readingTime && Date.now() - new Date(account.readingTime).getTime() < 6 * 3600 * 1000
+            ? h('span', { class: 'live-pill' }, 'LIVE')
+            : null,
+        ),
         h(
           'div',
           { class: 'hero-amount' },

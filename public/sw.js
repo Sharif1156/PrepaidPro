@@ -1,5 +1,5 @@
 /* PrepaidPro service worker: offline app shell + last-known balance. */
-const VERSION = 'prepaidpro-v1.0.52';
+const VERSION = 'prepaidpro-v1.0.53';
 const SHELL = [
   '/',
   '/index.html',
