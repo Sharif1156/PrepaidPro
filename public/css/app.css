@@ -2669,3 +2669,47 @@ body.welcome-mode { background: linear-gradient(160deg, var(--wl-a, #0a7a45) 0%,
   .hero-actions { gap: 6px; }
   .hero-actions .btn.sm { padding: 7px 11px; font-size: 12.5px; }
 }
+
+/* ------------------- quick tiles and compact stats on phones ------------------- */
+.quick-tiles { display: none; }
+.quick-tile-ico.warn { background: rgba(251, 191, 36, 0.14); color: #fbbf24; }
+.quick-tile-ico.info { background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
+.quick-tile-ico.violet { background: rgba(167, 139, 250, 0.14); color: #a78bfa; }
+@media (max-width: 640px) {
+  .quick-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 12px 0 2px;
+  }
+  .quick-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 6px 12px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .quick-tile-ico {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+  }
+  .dash > .stack:first-child > .grid.cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .dash > .stack:first-child > .grid.cols-4 .stat { padding: 12px 14px; }
+  .dash > .stack:first-child > .grid.cols-4 .stat-icon { display: none; }
+  .dash > .stack:first-child > .grid.cols-4 .stat-value { font-size: 19px; }
+}

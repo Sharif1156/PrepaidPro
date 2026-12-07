@@ -421,6 +421,32 @@ function hero(ctx, account, meter, forecast) {
   );
 }
 
+/** Three big shortcut tiles, shown on phones only (see the .quick-tiles CSS). */
+function quickTiles(ctx, meter) {
+  const { t } = ctx;
+  const tile = (label, iconName, tone, action) =>
+    h(
+      'button',
+      { class: 'quick-tile', type: 'button', onclick: action },
+      h('span', { class: `quick-tile-ico ${tone}` }, icon(iconName, { size: 20 })),
+      h('span', {}, label),
+    );
+  return h(
+    'div',
+    { class: 'quick-tiles' },
+    meter.provider in PORTALS && !meter.demo
+      ? h(
+          'a',
+          { class: 'quick-tile', href: PORTALS[meter.provider], target: '_blank', rel: 'noreferrer noopener' },
+          h('span', { class: 'quick-tile-ico warn' }, icon('zap', { size: 20 })),
+          h('span', {}, t('dashboard.quickRecharge')),
+        )
+      : tile(t('dashboard.quickRecharge'), 'zap', 'warn', () => ctx.go('usage')),
+    tile(t('dashboard.quickDetails'), 'chart', 'info', () => ctx.go('usage')),
+    tile(t('dashboard.quickAdvisor'), 'sparkles', 'violet', () => ctx.go('insights')),
+  );
+}
+
 function stats(ctx, account, forecast) {
   const { t, lang } = ctx;
   const mtd = monthToDate(account);
@@ -473,6 +499,35 @@ function stats(ctx, account, forecast) {
 
 function usageCard(ctx, account) {
   const { t, lang } = ctx;
+  const daily = (account.daily || []).filter((row) => typeof row.taka === 'number');
+  if (daily.length >= 5) {
+    const weekday = new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-US', { weekday: 'short', timeZone: 'Asia/Dhaka' });
+    const last7 = daily.slice(-7).map((row) => ({
+      label: weekday.format(new Date(`${row.date}T12:00:00+06:00`)),
+      value: row.taka || 0,
+      subtitle: `${formatDayMonth(row.date, lang)} · ${formatNumber(row.unit || 0, lang)} kWh`,
+    }));
+    return card({
+      title: t('dashboard.last7'),
+      subtitle: t('dashboard.last7Sub'),
+      actions: h(
+        'button',
+        { class: 'btn sm ghost', type: 'button', onclick: () => ctx.go('usage') },
+        t('common.viewAll'),
+        icon('arrowRight', { size: 14 }),
+      ),
+      body: h(
+        'div',
+        { class: 'chart-wrap usage-chart' },
+        barChart({
+          data: last7,
+          ...chartDims(760, 250),
+          formatValue: (value) => formatMoney(value, lang),
+        }),
+      ),
+      footer: `${t('dashboard.estimated')} · ${formatMoney(last7.reduce((sum, row) => sum + row.value, 0), lang)} ${t('common.total')}`,
+    });
+  }
   const rows = (account.monthly || []).slice(-6).map((row) => ({
     label: formatMonth(row.month, lang),
     value: row.taka || 0,
@@ -703,6 +758,7 @@ export function renderDashboard(ctx) {
         'div',
         { class: 'stack' },
         hero(ctx, account, meter, forecast),
+        quickTiles(ctx, meter),
         stats(ctx, account, forecast),
         usageCard(ctx, account),
       ),
