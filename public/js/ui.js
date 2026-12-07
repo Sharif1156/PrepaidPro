@@ -144,12 +144,13 @@ export function toast(title, message = '', { type = 'success', timeout = 4200 } 
 
 let activeModal = null;
 
-export function openModal({ title, subtitle, body, footer, onClose, width }) {
+export function openModal({ title, subtitle, body, footer, onClose, width, sheet = false }) {
   closeModal();
   const root = document.getElementById('modalRoot');
   const scrim = document.getElementById('scrim');
+  if (sheet) root.classList.add('is-sheet');
 
-  const content = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
+  const content = h('div', { class: sheet ? 'modal sheet' : 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': title });
   if (width) content.style.width = width;
 
   const head = h(
@@ -215,7 +216,10 @@ export function closeModal() {
     if (typeof activeModal.onClose === 'function') activeModal.onClose();
     activeModal = null;
   }
-  if (root) clear(root);
+  if (root) {
+    clear(root);
+    root.classList.remove('is-sheet');
+  }
   if (scrim) {
     scrim.hidden = true;
     scrim.classList.remove('blur');

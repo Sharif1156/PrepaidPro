@@ -2573,19 +2573,68 @@ body.welcome-mode { background: linear-gradient(160deg, var(--wl-a, #0a7a45) 0%,
   -webkit-appearance: none;
   cursor: pointer;
 }
-.meter-select-wrap::after {
-  content: '';
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  border-right: 2px solid var(--muted);
-  border-bottom: 2px solid var(--muted);
-  transform: translateY(-70%) rotate(45deg);
-  pointer-events: none;
-}
 .meter-select-wrap:focus-within { border-color: var(--accent); }
+.meter-current {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.meter-select-wrap { cursor: pointer; font: inherit; }
+
+/* Bottom sheet: the same dialog, anchored to the bottom edge of the screen */
+.modal-root.is-sheet {
+  place-items: end stretch;
+  padding: 0;
+}
+.modal.sheet {
+  width: 100%;
+  max-height: 78vh;
+  border-radius: 22px 22px 0 0;
+  border-bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: sheet-up 0.26s var(--ease);
+}
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+.sheet .modal-head { padding-top: 18px; }
+.sheet-list { display: flex; flex-direction: column; gap: 8px; }
+.sheet-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sheet-row.active { border-color: var(--accent); }
+.sheet-icon {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--accent);
+}
+.sheet-text { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+.sheet-text strong { font-size: 14.5px; }
+.sheet-text span { font-size: 12.5px; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sheet-check { color: var(--accent); display: grid; place-items: center; }
 .meter-select option { background: var(--surface); color: var(--text); }
 .meter-add-btn { flex: 0 0 auto; }
 .meter-edit-btn { flex: 0 0 auto; }

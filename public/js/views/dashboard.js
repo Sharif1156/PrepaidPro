@@ -1,4 +1,4 @@
-import { h, icon, card, stat, skeletonCard } from '../ui.js';
+import { h, icon, card, stat, skeletonCard, openModal, closeModal } from '../ui.js';
 import {
   formatMoney,
   formatNumber,
@@ -13,38 +13,65 @@ import { openRechargeDetail } from './rechargeDetail.js';
 import { forecastBalance, monthToDate, rechargePattern, riskLevel } from '../lib/forecast.js';
 import { openAddMeterModal, openEditMeterModal } from './meters.js';
 
-/** Top-of-dashboard bar: one meter picker (only the selected meter is shown), plus Add and Edit. */
+/** Top-of-dashboard bar: the selected meter (tap to pick another from a bottom sheet), plus Add and Edit. */
 function meterSwitcher(ctx, meter) {
   const { t, state } = ctx;
   const meters = state.meters;
   const label = (item) => item.label || `${item.provider.toUpperCase()} · ${item.accountNo}`;
+  const meterNoOf = (item) =>
+    (item.id === state.activeMeterId ? ctx.account?.meterNo : null) || ctx.snapshotFor?.(item)?.meterNo || null;
 
-  const select = h(
-    'select',
-    {
-      class: 'meter-select',
-      'aria-label': t('meters.title'),
-      onchange: (event) => {
-        const id = event.currentTarget.value;
-        if (id === state.activeMeterId) return;
-        ctx.setActiveMeter(id);
-        ctx.go('dashboard');
-        ctx.loadActive();
-      },
-    },
-    ...meters.map((item) =>
-      h(
-        'option',
-        { value: item.id, selected: item.id === state.activeMeterId ? 'selected' : null },
-        label(item),
+  const pick = (item) => {
+    closeModal();
+    if (item.id === state.activeMeterId) return;
+    ctx.setActiveMeter(item.id);
+    ctx.go('dashboard');
+    ctx.loadActive();
+  };
+
+  const openList = () =>
+    openModal({
+      title: t('meters.title'),
+      sheet: true,
+      body: h(
+        'div',
+        { class: 'sheet-list' },
+        ...meters.map((item) => {
+          const active = item.id === state.activeMeterId;
+          const meterNo = meterNoOf(item);
+          return h(
+            'button',
+            { class: `sheet-row${active ? ' active' : ''}`, type: 'button', onclick: () => pick(item) },
+            h('span', { class: 'sheet-icon' }, icon('gauge', { size: 18 })),
+            h(
+              'span',
+              { class: 'sheet-text' },
+              h('strong', {}, label(item)),
+              h('span', {}, `${item.provider.toUpperCase()} · A/C ${item.accountNo}`),
+              meterNo ? h('span', {}, `Meter ${meterNo}`) : null,
+            ),
+            active ? h('span', { class: 'sheet-check' }, icon('check', { size: 16 })) : null,
+          );
+        }),
       ),
-    ),
-  );
+      footer: h(
+        'button',
+        { class: 'btn primary', type: 'button', onclick: () => { closeModal(); openAddMeterModal(ctx); } },
+        icon('plus', { size: 16 }),
+        t('meters.add'),
+      ),
+    });
 
   return h(
     'div',
     { class: 'meter-switcher' },
-    h('div', { class: 'meter-select-wrap' }, icon('gauge', { size: 16 }), select),
+    h(
+      'button',
+      { class: 'meter-select-wrap', type: 'button', 'aria-haspopup': 'dialog', onclick: openList },
+      icon('gauge', { size: 16 }),
+      h('span', { class: 'meter-current' }, meter ? label(meter) : t('meters.title')),
+      icon('chevronDown', { size: 14 }),
+    ),
     h(
       'button',
       { class: 'icon-btn meter-add-btn', type: 'button', 'aria-label': t('meters.add'), title: t('meters.add'), onclick: () => openAddMeterModal(ctx) },

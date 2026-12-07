@@ -906,6 +906,9 @@ const ctx = {
   get snapshot() {
     return activeMeter() ? getSnapshot(activeMeter()) : null;
   },
+  snapshotFor(meter) {
+    return getSnapshot(meter);
+  },
   get loading() {
     return runtime.loading;
   },
