@@ -2790,6 +2790,6 @@ body.welcome-mode { background: linear-gradient(160deg, var(--wl-a, #0a7a45) 0%,
   .hero-notice { color: #8aa79b; }
   .hero-actions .btn { border-radius: 999px; }
   .hero-actions .btn.primary { background: #34d399 !important; color: #052e1f !important; border: 0 !important; }
-  .quick-tile { background: #0c1a16 !important; border-color: rgba(52, 211, 153, 0.14) !important; border-radius: 22px !important; }
-  .stat, .card { background: #0c1a16 !important; }
+  .quick-tile { border-radius: 22px !important; }
+  .quick-tile, .quick-tile:visited, .quick-tile:hover { color: var(--text) !important; }
 }
