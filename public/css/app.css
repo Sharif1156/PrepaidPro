@@ -2864,3 +2864,20 @@ body.welcome-mode { background: linear-gradient(160deg, var(--wl-a, #0a7a45) 0%,
     color: #b5c9d6 !important;
   }
 }
+
+/* Phone, Light theme: recolour the remaining hard-coded teal accents (buttons,
+   charts, gauges) to the same blue as the balance card, for a consistent look. */
+@media (max-width: 640px) {
+  :root[data-theme='light'] .btn.primary {
+    background: linear-gradient(135deg, #2a1fd1, #3b2ee6) !important;
+    color: #ffffff !important;
+    box-shadow: 0 10px 26px -12px rgba(42, 31, 209, 0.55) !important;
+  }
+  :root[data-theme='light'] svg [stroke='#2dd4bf'] { stroke: #2a1fd1 !important; }
+  :root[data-theme='light'] svg [fill='#2dd4bf'] { fill: #2a1fd1 !important; }
+  :root[data-theme='light'] svg stop[stop-color='#2dd4bf'] { stop-color: #2a1fd1 !important; }
+  :root[data-theme='light'] svg stop[stop-color='#5eead4'] { stop-color: #3b2ee6 !important; }
+  :root[data-theme='light'] svg stop[stop-color='#14b8a6'] { stop-color: #2a1fd1 !important; }
+  :root[data-theme='light'] svg [stroke='#22d3ee'] { stroke: #3b2ee6 !important; }
+  :root[data-theme='light'] svg [fill='#22d3ee'] { fill: #3b2ee6 !important; }
+}
