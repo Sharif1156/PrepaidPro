@@ -2716,28 +2716,16 @@ body.welcome-mode { background: linear-gradient(160deg, var(--wl-a, #0a7a45) 0%,
 
 /* ---------------- home page restyle on phones (green look) ---------------- */
 @media (max-width: 640px) {
-  .topbar {
-    background: linear-gradient(180deg, #0f3d2e 0%, #0a1714 100%) !important;
-    border-bottom: 0 !important;
-  }
-  .topbar .page-heading p,
-  .topbar h1 { color: #e8fff4; }
   .topbar #pageSubtitle, .topbar #pageMeterNo, .topbar #pageMeterName { display: none; }
   .hero {
-    background: #0c1a16 !important;
-    border: 1px solid rgba(52, 211, 153, 0.18) !important;
-    border-radius: 24px !important;
-    box-shadow: none !important;
     padding: 18px 18px 16px !important;
   }
   .hero::after { display: none !important; }
   .hero-provider, .hero-meter .faint, .hero-meter strong { display: none !important; }
   .hero-meter code {
     font-size: 13px;
-    background: rgba(255, 255, 255, 0.06);
     border-radius: 999px;
     padding: 5px 12px;
-    color: #d6f5e6;
   }
   .hero-top { margin-bottom: 4px; }
   .hero-label {
@@ -2747,7 +2735,6 @@ body.welcome-mode { background: linear-gradient(160deg, var(--wl-a, #0a7a45) 0%,
     text-transform: uppercase;
     letter-spacing: 0.08em;
     font-size: 12px !important;
-    color: #9fb8ad !important;
   }
   .live-pill {
     display: inline-flex;
@@ -2759,10 +2746,8 @@ body.welcome-mode { background: linear-gradient(160deg, var(--wl-a, #0a7a45) 0%,
     font-weight: 700;
     letter-spacing: 0.06em;
   }
-  .hero-amount .value { font-size: 52px !important; color: #f1fff8 !important; }
-  .hero-amount .currency { color: #d6f5e6 !important; }
+  .hero-amount .value { font-size: 52px !important; }
   .hero-meta .item:last-child { display: none; }
-  .hero-meta { color: #8aa79b; }
   .runway { margin-top: 14px !important; }
   .runway-head {
     flex-direction: row !important;
@@ -2776,20 +2761,11 @@ body.welcome-mode { background: linear-gradient(160deg, var(--wl-a, #0a7a45) 0%,
     gap: 6px;
     padding: 6px 12px;
     border-radius: 999px;
-    background: rgba(52, 211, 153, 0.14);
-    color: #6ee7b7 !important;
     font-size: 13px !important;
     font-weight: 700 !important;
   }
-  .runway-head strong .faint { color: #8aa79b !important; font-weight: 400 !important; }
-  .runway-track { background: rgba(255, 255, 255, 0.07) !important; }
-  .runway-fill { background: linear-gradient(90deg, #10b981, #34d399) !important; box-shadow: none !important; }
-  .runway-fill.warn { background: linear-gradient(90deg, #f59e0b, #fbbf24) !important; }
-  .runway-fill.danger { background: linear-gradient(90deg, #f43f5e, #fb7185) !important; }
-  .hero-foot { border-top: 1px solid rgba(255, 255, 255, 0.06); }
-  .hero-notice { color: #8aa79b; }
+  .runway-head strong .faint { font-weight: 400 !important; }
   .hero-actions .btn { border-radius: 999px; }
-  .hero-actions .btn.primary { background: #34d399 !important; color: #052e1f !important; border: 0 !important; }
 
   .quick-tile { border-radius: 22px !important; }
   .quick-tile, .quick-tile:visited, .quick-tile:hover { color: #e9f2f8 !important; }
@@ -2836,4 +2812,34 @@ body.welcome-mode { background: linear-gradient(160deg, var(--wl-a, #0a7a45) 0%,
 @media (max-width: 640px) {
   :root:not([data-style='classic']) .stat-value,
   :root:not([data-style='classic']) .stat-value small { color: #e9f2f8 !important; }
+}
+
+/* Home balance card on phones: the blue card of the original dashboard, white text */
+@media (max-width: 640px) {
+  .hero {
+    background: linear-gradient(160deg, #2a1fd1 0%, #3b2ee6 100%) !important;
+    border: 1px solid transparent !important;
+    box-shadow: 0 18px 40px -22px rgba(51, 32, 217, 0.6) !important;
+    color: #ffffff;
+    --text: #ffffff;
+    --text-soft: #e6e3ff;
+    --muted: rgba(230, 227, 255, 0.78);
+    --faint: rgba(230, 227, 255, 0.62);
+    --surface-2: rgba(255, 255, 255, 0.14);
+    --border: rgba(255, 255, 255, 0.22);
+  }
+  .hero .hero-amount .value,
+  .hero .hero-amount .currency,
+  .hero .hero-label { color: #ffffff !important; }
+  .hero .hero-meta,
+  .hero .hero-notice,
+  .hero .hero-label span { color: rgba(230, 227, 255, 0.85) !important; }
+  .hero .runway-track { background: rgba(255, 255, 255, 0.22) !important; }
+  .hero .runway-fill { background: #ffffff !important; }
+  .hero .runway-head strong { background: rgba(255, 255, 255, 0.16); color: #ffffff !important; }
+  .hero .hero-actions .btn.primary { background: #ffffff !important; color: #2a1fd1 !important; }
+  .hero .hero-foot { border-top-color: rgba(255, 255, 255, 0.18) !important; }
+}
+@media (max-width: 640px) {
+  .hero .risk-chip { color: #ffffff !important; background: rgba(255, 255, 255, 0.16) !important; border-color: rgba(255, 255, 255, 0.34) !important; }
 }
