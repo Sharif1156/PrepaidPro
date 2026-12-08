@@ -2843,3 +2843,24 @@ body.welcome-mode { background: linear-gradient(160deg, var(--wl-a, #0a7a45) 0%,
 @media (max-width: 640px) {
   .hero .risk-chip { color: #ffffff !important; background: rgba(255, 255, 255, 0.16) !important; border-color: rgba(255, 255, 255, 0.34) !important; }
 }
+
+/* Blue accent on phones in the Light theme: buttons, active tab, chart bars and links match the blue balance card */
+@media (max-width: 640px) {
+  :root[data-theme='light'] {
+    --accent: #2a1fd1;
+    --accent-2: #3b2ee6;
+    --accent-strong: #1d12a8;
+    --accent-soft: rgba(42, 31, 209, 0.09);
+    --accent-ring: rgba(42, 31, 209, 0.28);
+  }
+}
+
+/* Text inside the dark cards on phones: headings light, secondary text soft (Dark and Light themes) */
+@media (max-width: 640px) {
+  :root:not([data-style='classic']) .card :is(h1, h2, h3, h4, h5, strong, b, label, .card-title, .card-head, .title) {
+    color: #e9f2f8 !important;
+  }
+  :root:not([data-style='classic']) .card :is(p, small, .muted, .sub, .card-sub, .hint) {
+    color: #b5c9d6 !important;
+  }
+}
