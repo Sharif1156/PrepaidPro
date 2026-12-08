@@ -84,9 +84,16 @@ export function formatMonth(monthKey, lang = 'en', { short = true } = {}) {
 export function formatTimeAgo(value, lang = 'en', now = new Date()) {
   const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return '--';
+  const formatter = new Intl.RelativeTimeFormat(localeFor(lang), { numeric: 'auto' });
+  // The portal's daily reading is stamped at local midnight (Dhaka, UTC+6): it describes a day, not a moment.
+  const DHAKA_OFFSET = 6 * 3600 * 1000;
+  const dhakaMidnight = (d) => (d.getTime() + DHAKA_OFFSET) % 86400000 === 0;
+  if (dhakaMidnight(date)) {
+    const dayIndex = (d) => Math.floor((d.getTime() + DHAKA_OFFSET) / 86400000);
+    return formatter.format(dayIndex(date) - dayIndex(now), 'day');
+  }
   const diffSeconds = Math.round((date.getTime() - now.getTime()) / 1000);
   const abs = Math.abs(diffSeconds);
-  const formatter = new Intl.RelativeTimeFormat(localeFor(lang), { numeric: 'auto' });
   if (abs < 60) return formatter.format(Math.round(diffSeconds), 'second');
   if (abs < 3600) return formatter.format(Math.round(diffSeconds / 60), 'minute');
   if (abs < 86400) return formatter.format(Math.round(diffSeconds / 3600), 'hour');
