@@ -737,6 +737,7 @@ function testAlarm(tone) {
 
 /* --------------------------------- actions -------------------------------- */
 
+let themeReady = false;
 function setTheme(theme) {
   updateSettings({ theme });
   // "classic" is the light theme plus a style layer (grey page, white cards, blue buttons).
@@ -746,6 +747,7 @@ function setTheme(theme) {
   document
     .querySelector('meta[name="theme-color"]')
     .setAttribute('content', theme === 'dark' ? '#070d15' : theme === 'classic' ? '#eceef1' : '#f2f6f9');
+  if (themeReady) renderView();
 }
 
 function setLanguage(lang) {
@@ -1024,6 +1026,7 @@ async function boot() {
   currentRoute = parseRoute();
   setLang(state.settings.lang);
   setTheme(state.settings.theme);
+  themeReady = true;
   applyStaticTranslations();
   bindEvents();
   renderChrome();
