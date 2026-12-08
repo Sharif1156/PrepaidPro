@@ -2833,3 +2833,6 @@ body.welcome-mode { background: linear-gradient(160deg, var(--wl-a, #0a7a45) 0%,
     --faint: #5f7688;
   }
 }
+
+/* LIVE badge next to the balance label, on every screen size */
+.hero-label .live-pill { margin-left: 8px; }
