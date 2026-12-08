@@ -673,7 +673,8 @@ export function renderSettings(ctx) {
     demoMode ? null : descoCard,
     logoCard,
     colorCard,
-    h('div', { class: 'grid cols-2', style: { alignItems: 'start' } }, languageCard, alertsCard),
+    languageCard,
+    alertsCard,
     dataCard,
     aboutCard,
   );
