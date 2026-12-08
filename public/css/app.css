@@ -2884,7 +2884,7 @@ body.welcome-mode { background: linear-gradient(160deg, var(--wl-a, #0a7a45) 0%,
 
 /* Light and Classic on phones: fully light screen, white cards, dark readable text */
 @media (max-width: 640px) {
-  :root[data-theme='light'] body { background: var(--bg); }
+  :root[data-theme='light'] body:not(.welcome-mode) { background: var(--bg); }
   :root[data-theme='light'] .card,
   :root[data-theme='light'] .stat,
   :root[data-theme='light'] .quick-tile {
