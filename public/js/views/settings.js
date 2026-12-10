@@ -687,11 +687,11 @@ export function renderSettings(ctx) {
   return h(
     'div',
     { class: 'stack' },
-    demoMode ? null : descoCard,
     brandCard,
     languageCard,
     alertsCard,
     dataCard,
     aboutCard,
+    demoMode ? null : descoCard,
   );
 }
