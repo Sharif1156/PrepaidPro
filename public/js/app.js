@@ -97,6 +97,7 @@ function renderNav() {
         'button',
         {
           type: 'button',
+          'data-nav': item.id,
           class: currentRoute === item.id ? 'active' : '',
           'aria-current': currentRoute === item.id ? 'page' : null,
           onclick: () => navigate(item.id),
@@ -106,6 +107,11 @@ function renderNav() {
       ),
     ),
   );
+  const settingsBtn = document.getElementById('settingsBtn');
+  if (settingsBtn) {
+    if (!settingsBtn.firstChild) settingsBtn.append(icon('gear', { size: 18 }));
+    settingsBtn.classList.toggle('active', currentRoute === 'settings');
+  }
 }
 
 // The sidebar's mini-meter preview was removed along with the sidebar itself
@@ -974,6 +980,7 @@ function bindEvents() {
 
   document.getElementById('refreshBtn')?.addEventListener('click', () => refresh(true));
   document.getElementById('avatarBtn')?.addEventListener('click', () => navigate('settings'));
+  document.getElementById('settingsBtn')?.addEventListener('click', () => navigate('settings'));
 
   window.addEventListener('online', () => {
     toast(t('status.live'), 'Connection restored');
