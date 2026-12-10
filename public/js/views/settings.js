@@ -291,26 +291,101 @@ export function renderSettings(ctx) {
     },
   });
 
-  const toneInput = h('input', {
-    type: 'file',
-    accept: 'audio/*',
-    hidden: true,
-    onchange: async (event) => {
-      const file = event.target.files?.[0];
-      event.target.value = '';
-      if (!file) return;
-      try {
-        await saveCustomTone(file);
-        updateSettings({ alarmTone: 'custom' });
-        toast(t('settings.toneSaved'), file.name);
-        ctx.testAlarm('custom');
-        ctx.renderView();
-      } catch {
-        toast(t('settings.toneFailed'), t('settings.toneFailedHelp'), { type: 'error', timeout: 7000 });
-      }
-    },
-  });
+  const saveToneFile = async (file) => {
+    try {
+      await saveCustomTone(file);
+      updateSettings({ alarmTone: 'custom' });
+      toast(t('settings.toneSaved'), file.name);
+      closeModal();
+      ctx.testAlarm('custom');
+      ctx.renderView();
+    } catch {
+      toast(t('settings.toneFailed'), t('settings.toneFailedHelp'), { type: 'error', timeout: 7000 });
+    }
+  };
+
+  // One compact row on the page; the full tone list opens in a sheet.
+  const openTonePicker = () => {
+    const fileInput = h('input', {
+      type: 'file',
+      accept: 'audio/*',
+      hidden: true,
+      onchange: (event) => {
+        const file = event.target.files?.[0];
+        event.target.value = '';
+        if (file) saveToneFile(file);
+      },
+    });
+    const pick = (id) => {
+      updateSettings({ alarmTone: id });
+      ctx.testAlarm(id);
+      closeModal();
+      ctx.renderView();
+    };
+    const option = ({ id, name, on, enabled = true, playId }) =>
+      h(
+        'div',
+        { class: `tone-row ${on ? 'on' : ''}` },
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'tone-name',
+            role: 'radio',
+            'aria-checked': String(on),
+            disabled: !enabled,
+            onclick: () => enabled && pick(id),
+          },
+          h('span', { class: 'tone-dot' }),
+          name,
+        ),
+        enabled
+          ? h('button', { type: 'button', class: 'tone-preview', 'aria-label': t('settings.tonePreview'), onclick: () => ctx.testAlarm(playId) }, icon('play', { size: 14 }))
+          : null,
+      );
+    openModal({
+      title: t('settings.tonePick'),
+      sheet: true,
+      body: h(
+        'div',
+        { class: 'stack', style: { gap: '10px' } },
+        h(
+          'div',
+          { class: 'tone-list', role: 'radiogroup', 'aria-label': t('settings.tonePick') },
+          ...ALARM_PRESETS.map((preset) =>
+            option({ id: preset.id, name: t(preset.nameKey), on: settings.alarmTone === preset.id, playId: preset.id }),
+          ),
+          option({
+            id: 'custom',
+            name: toneName ? t('settings.toneCurrent', { name: toneName }) : t('settings.toneCustomDesc'),
+            on: settings.alarmTone === 'custom' && !!toneName,
+            enabled: !!toneName,
+            playId: 'custom',
+          }),
+        ),
+        h(
+          'div',
+          { class: 'row', style: { gap: '10px', flexWrap: 'wrap' } },
+          fileInput,
+          h('button', { class: 'btn sm', type: 'button', onclick: () => fileInput.click() }, t('settings.toneChoose')),
+          toneName
+            ? h('button', { class: 'btn sm', type: 'button', onclick: () => {
+                clearCustomTone();
+                if (settings.alarmTone === 'custom') updateSettings({ alarmTone: 'siren' });
+                toast(t('settings.toneRemoved'));
+                closeModal();
+                ctx.renderView();
+              } }, t('settings.toneRemove'))
+            : null,
+        ),
+      ),
+    });
+  };
   const toneName = customToneName();
+  const currentToneName =
+    settings.alarmTone === 'custom' && toneName
+      ? toneName
+      : t((ALARM_PRESETS.find((p) => p.id === settings.alarmTone) || ALARM_PRESETS[0]).nameKey);
 
   const alarmEntries = state.meters
     .filter((meter) => !meter.demo && settings.alarms?.[meter.id])
@@ -404,77 +479,10 @@ export function renderSettings(ctx) {
         ),
       }),
       settingRow({
-        label: t('settings.toneCustom'),
-        desc: toneName ? t('settings.toneCurrent', { name: toneName }) : t('settings.toneCustomDesc'),
-        control: h(
-          'div',
-          { class: 'row', style: { gap: '10px', flexWrap: 'wrap', justifyContent: 'flex-end' } },
-          toneInput,
-          h('button', { class: 'btn sm', type: 'button', onclick: () => toneInput.click() }, t('settings.toneChoose')),
-          toneName
-            ? h('button', { class: 'btn sm', type: 'button', onclick: () => {
-                clearCustomTone();
-                if (settings.alarmTone === 'custom') updateSettings({ alarmTone: 'siren' });
-                toast(t('settings.toneRemoved'));
-                ctx.renderView();
-              } }, t('settings.toneRemove'))
-            : null,
-        ),
+        label: t('settings.tonePick'),
+        desc: t('settings.toneCustomDesc'),
+        control: h('button', { class: 'btn sm', type: 'button', onclick: openTonePicker }, currentToneName),
       }),
-      h(
-        'div',
-        { class: 'tone-list', role: 'radiogroup', 'aria-label': t('settings.tonePick') },
-        ...ALARM_PRESETS.map((preset) =>
-          h(
-            'div',
-            { class: `tone-row ${settings.alarmTone === preset.id ? 'on' : ''}` },
-            h(
-              'button',
-              {
-                type: 'button',
-                class: 'tone-name',
-                role: 'radio',
-                'aria-checked': String(settings.alarmTone === preset.id),
-                onclick: () => {
-                  updateSettings({ alarmTone: preset.id });
-                  ctx.testAlarm(preset.id);
-                  ctx.renderView();
-                },
-              },
-              h('span', { class: 'tone-dot' }),
-              t(preset.nameKey),
-            ),
-            h(
-              'button',
-              { type: 'button', class: 'tone-preview', 'aria-label': t('settings.tonePreview'), onclick: () => ctx.testAlarm(preset.id) },
-              icon('play', { size: 14 }),
-            ),
-          ),
-        ),
-        h(
-          'div',
-          { class: `tone-row ${settings.alarmTone === 'custom' ? 'on' : ''}` },
-          h(
-            'button',
-            {
-              type: 'button',
-              class: 'tone-name',
-              role: 'radio',
-              'aria-checked': String(settings.alarmTone === 'custom'),
-              disabled: !toneName,
-              onclick: () => {
-                if (!toneName) return;
-                updateSettings({ alarmTone: 'custom' });
-                ctx.testAlarm('custom');
-                ctx.renderView();
-              },
-            },
-            h('span', { class: 'tone-dot' }),
-            toneName ? t('settings.toneCurrent', { name: toneName }) : t('settings.toneCustomDesc'),
-          ),
-          toneName ? h('button', { type: 'button', class: 'tone-preview', 'aria-label': t('settings.tonePreview'), onclick: () => ctx.testAlarm('custom') }, icon('play', { size: 14 })) : null,
-        ),
-      ),
       activeAlarms,
     ),
     footer: h(
