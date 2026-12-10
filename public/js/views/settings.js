@@ -143,10 +143,7 @@ export function renderSettings(ctx) {
       toast(t('settings.logoFailed'), '', { type: 'error' });
     }
   });
-  const logoCard = card({
-    title: t('settings.logoTitle'),
-    subtitle: t('settings.logoDesc'),
-    body: h(
+  const logoBody = h(
       'div',
       { class: 'row', style: { alignItems: 'center', gap: '14px' } },
       settings.logo
@@ -182,13 +179,9 @@ export function renderSettings(ctx) {
             t('settings.logoRemove'),
           )
         : null,
-    ),
-  });
+    );
 
-  const colorCard = card({
-    title: t('settings.colorTitle'),
-    subtitle: t('settings.colorDesc'),
-    body: h(
+  const colorBody = h(
       'div',
       { class: 'stack' },
       colorSwatches(
@@ -216,6 +209,22 @@ export function renderSettings(ctx) {
             t('settings.colorReset'),
           )
         : null,
+    );
+
+  // Logo and sign-in colour share one card to keep the page short.
+  const brandCard = card({
+    title: t('settings.logoTitle'),
+    subtitle: t('settings.logoDesc'),
+    body: h(
+      'div',
+      { class: 'stack', style: { gap: '18px' } },
+      logoBody,
+      h(
+        'div',
+        { class: 'stack', style: { gap: '12px', borderTop: '1px solid var(--border)', paddingTop: '16px' } },
+        h('div', {}, h('strong', {}, t('settings.colorTitle')), h('p', { class: 'small muted', style: { margin: '2px 0 0' } }, t('settings.colorDesc'))),
+        colorBody,
+      ),
     ),
   });
 
@@ -679,8 +688,7 @@ export function renderSettings(ctx) {
     'div',
     { class: 'stack' },
     demoMode ? null : descoCard,
-    logoCard,
-    colorCard,
+    brandCard,
     languageCard,
     alertsCard,
     dataCard,
