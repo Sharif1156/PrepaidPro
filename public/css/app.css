@@ -2918,7 +2918,14 @@ body.welcome-mode { background: linear-gradient(160deg, var(--wl-a, #0a7a45) 0%,
 @media (min-width: 600px) {
   .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 }
-.settings-data .list-row { padding-left: 0; padding-right: 0; }
+.settings-data .list-row { padding: 9px 0; gap: 10px; }
+.settings-data .list-icon { width: 32px; height: 32px; }
+.settings-data .list-title { font-size: 14px; }
+.settings-data .list-sub { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 600px) {
+  .settings-data .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .settings-data .list-row { border-bottom: 1px solid var(--border); }
+}
 .settings-data .list-title { font-weight: 700; overflow-wrap: anywhere; }
 .settings-data .list-sub { overflow-wrap: anywhere; }
 .settings-about .kv { gap: 12px; }
