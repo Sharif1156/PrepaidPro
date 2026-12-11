@@ -332,7 +332,7 @@ const en = {
   'settings.notifThreshold': 'Alert threshold is {amount}.',
   'settings.resetNotif': 'Reset alert history',
   'settings.aboutBody':
-    'Open-source prepaid meter dashboard for Bangladesh.',
+    'PrepaidPro keeps an eye on your prepaid electricity meters: live balance, daily usage, and a warning before you run out. Free, open source, and built for Bangladesh.',
   'settings.demoActive': 'Demo mode active',
   'settings.liveActive': 'Live mode',
 
@@ -804,7 +804,7 @@ const bn = {
   'settings.notifThreshold': 'সতর্কতার সীমা {amount}।',
   'settings.resetNotif': 'সতর্কতার ইতিহাস রিসেট',
   'settings.aboutBody':
-    'বাংলাদেশের জন্য ওপেন সোর্স প্রিপেইড মিটার ড্যাশবোর্ড।',
+    'PrepaidPro দিয়ে আপনার প্রিপেইড বিদ্যুৎ মিটারের ব্যালেন্স, দৈনিক ব্যবহার আর কম ব্যালেন্সের সতর্কতা এক জায়গায় দেখুন। বিনামূল্যে, ওপেন সোর্স, বাংলাদেশের জন্য তৈরি।',
   'settings.demoActive': 'ডেমো মোড চালু',
   'settings.liveActive': 'লাইভ মোড',
 

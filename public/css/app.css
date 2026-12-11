@@ -2910,3 +2910,15 @@ body.welcome-mode { background: linear-gradient(160deg, var(--wl-a, #0a7a45) 0%,
   .topbar-settings svg { width: 16px !important; height: 16px !important; }
   .topbar-settings.active { color: var(--accent); border-color: var(--accent); }
 }
+
+/* Settings: logo, sign-in colour, saved meters and about sit in a grid of boxes.
+   One column on phones, three across on wider screens. */
+.settings-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.settings-grid > * { min-width: 0; }
+@media (min-width: 600px) {
+  .settings-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+}
+.settings-data .list-row { padding-left: 0; padding-right: 0; }
+.settings-data .list-title { font-weight: 700; overflow-wrap: anywhere; }
+.settings-data .list-sub { overflow-wrap: anywhere; }
+.settings-about .kv { gap: 12px; }

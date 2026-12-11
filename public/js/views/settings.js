@@ -212,20 +212,18 @@ export function renderSettings(ctx) {
     );
 
   // Logo and sign-in colour share one card to keep the page short.
-  const brandCard = card({
+  const logoCard = card({
     title: t('settings.logoTitle'),
     subtitle: t('settings.logoDesc'),
-    body: h(
-      'div',
-      { class: 'stack', style: { gap: '18px' } },
-      logoBody,
-      h(
-        'div',
-        { class: 'stack', style: { gap: '12px', borderTop: '1px solid var(--border)', paddingTop: '16px' } },
-        h('div', {}, h('strong', {}, t('settings.colorTitle')), h('p', { class: 'small muted', style: { margin: '2px 0 0' } }, t('settings.colorDesc'))),
-        colorBody,
-      ),
-    ),
+    className: 'settings-logo',
+    body: logoBody,
+  });
+
+  const colorCard = card({
+    title: t('settings.colorTitle'),
+    subtitle: t('settings.colorDesc'),
+    className: 'settings-color',
+    body: colorBody,
   });
 
   const languageCard = card({
@@ -571,6 +569,7 @@ export function renderSettings(ctx) {
 
   const dataCard = card({
     title: t('settings.data'),
+    className: 'settings-data',
     subtitle: t('settings.privacyDesc'),
     badge: h('span', { class: 'badge' }, icon('shield', { size: 11 }), 'Local only'),
     body: h(
@@ -644,6 +643,7 @@ export function renderSettings(ctx) {
   const aboutCard = card({
     title: t('settings.about'),
     subtitle: t('settings.aboutBody'),
+    className: 'settings-about',
     body: h(
       'div',
       { class: 'stack', style: { gap: '14px' } },
@@ -687,11 +687,9 @@ export function renderSettings(ctx) {
   return h(
     'div',
     { class: 'stack' },
-    brandCard,
     languageCard,
     alertsCard,
-    dataCard,
-    aboutCard,
+    h('div', { class: 'settings-grid' }, logoCard, colorCard, dataCard, aboutCard),
     demoMode ? null : descoCard,
   );
 }
