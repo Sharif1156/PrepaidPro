@@ -2922,3 +2922,12 @@ body.welcome-mode { background: linear-gradient(160deg, var(--wl-a, #0a7a45) 0%,
 .settings-data .list-title { font-weight: 700; overflow-wrap: anywhere; }
 .settings-data .list-sub { overflow-wrap: anywhere; }
 .settings-about .kv { gap: 12px; }
+
+/* Logo and sign-in colour: one box, side by side when there is room */
+.brand-pair { display: grid; gap: 18px; }
+.brand-part { min-width: 0; }
+@media (min-width: 600px) {
+  .settings-brand { grid-column: span 2; }
+  .brand-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: start; }
+  .brand-part + .brand-part { border-left: 1px solid var(--border); padding-left: 24px; }
+}

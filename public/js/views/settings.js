@@ -212,18 +212,27 @@ export function renderSettings(ctx) {
     );
 
   // Logo and sign-in colour share one card to keep the page short.
-  const logoCard = card({
-    title: t('settings.logoTitle'),
-    subtitle: t('settings.logoDesc'),
-    className: 'settings-logo',
-    body: logoBody,
-  });
-
-  const colorCard = card({
-    title: t('settings.colorTitle'),
-    subtitle: t('settings.colorDesc'),
-    className: 'settings-color',
-    body: colorBody,
+  // Logo and sign-in colour share one box, side by side on wider screens.
+  const brandCard = card({
+    className: 'settings-brand',
+    body: h(
+      'div',
+      { class: 'brand-pair' },
+      h(
+        'div',
+        { class: 'brand-part' },
+        h('strong', {}, t('settings.logoTitle')),
+        h('p', { class: 'small muted', style: { margin: '2px 0 12px' } }, t('settings.logoDesc')),
+        logoBody,
+      ),
+      h(
+        'div',
+        { class: 'brand-part' },
+        h('strong', {}, t('settings.colorTitle')),
+        h('p', { class: 'small muted', style: { margin: '2px 0 12px' } }, t('settings.colorDesc')),
+        colorBody,
+      ),
+    ),
   });
 
   const languageCard = card({
@@ -687,7 +696,7 @@ export function renderSettings(ctx) {
   return h(
     'div',
     { class: 'stack' },
-    h('div', { class: 'settings-grid' }, logoCard, colorCard, dataCard, aboutCard),
+    h('div', { class: 'settings-grid' }, brandCard, dataCard, aboutCard),
     languageCard,
     alertsCard,
     demoMode ? null : descoCard,
