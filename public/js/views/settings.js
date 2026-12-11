@@ -689,7 +689,7 @@ export function renderSettings(ctx) {
     { class: 'stack' },
     languageCard,
     alertsCard,
-    h('div', { class: 'settings-grid' }, logoCard, colorCard, dataCard, aboutCard),
+    h('div', { class: 'settings-grid' }, logoCard, dataCard, colorCard, aboutCard),
     demoMode ? null : descoCard,
   );
 }
