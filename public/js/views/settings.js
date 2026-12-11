@@ -3,7 +3,6 @@ import { h, icon, card, openModal, closeModal, toast, download } from '../ui.js'
 import { updateSettings, clearAll, exportAll, importAll } from '../state.js';
 import { formatMoney, formatDate } from '../format.js';
 import { languages } from '../i18n.js';
-import { applyWelcomeColor, colorSwatches } from '../lib/welcomecolor.js';
 import { getDescoAuth, descoLogout } from '../api.js';
 
 function settingRow({ label, desc, control }) {
@@ -181,49 +180,12 @@ export function renderSettings(ctx) {
         : null,
     );
 
-  const colorBody = h(
-      'div',
-      { class: 'stack' },
-      colorSwatches(
-        h,
-        settings.welcomeColor || '',
-        (hex) => {
-          updateSettings({ welcomeColor: hex });
-          applyWelcomeColor(hex);
-          ctx.renderView();
-        },
-        t('settings.colorTitle'),
-      ),
-      settings.welcomeColor
-        ? h(
-            'button',
-            {
-              class: 'btn ghost',
-              type: 'button',
-              onclick: () => {
-                updateSettings({ welcomeColor: '' });
-                applyWelcomeColor('');
-                ctx.renderView();
-              },
-            },
-            t('settings.colorReset'),
-          )
-        : null,
-    );
-
-  // Logo and sign-in colour share one card to keep the page short.
+  // Sign-in colour is picked on the sign-in screen itself, so it is not repeated here.
   const logoCard = card({
     title: t('settings.logoTitle'),
     subtitle: t('settings.logoDesc'),
     className: 'settings-logo',
     body: logoBody,
-  });
-
-  const colorCard = card({
-    title: t('settings.colorTitle'),
-    subtitle: t('settings.colorDesc'),
-    className: 'settings-color',
-    body: colorBody,
   });
 
   const languageCard = card({
@@ -687,7 +649,7 @@ export function renderSettings(ctx) {
   return h(
     'div',
     { class: 'stack' },
-    h('div', { class: 'settings-grid' }, logoCard, colorCard),
+    h('div', { class: 'settings-grid' }, logoCard),
     languageCard,
     alertsCard,
     demoMode ? null : descoCard,
