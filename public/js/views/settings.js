@@ -630,7 +630,7 @@ export function renderSettings(ctx) {
     footer: h(
       'div',
       { class: 'row', style: { justifyContent: 'space-between', alignItems: 'center' } },
-      h('span', { class: 'faint small' }, `© ${new Date().getFullYear()} PrepaidPro · MIT`),
+      h('span', { class: 'faint small' }, `© ${new Date().getFullYear()} PrepaidPro. All rights reserved. MIT License.`),
       h(
         'a',
         {

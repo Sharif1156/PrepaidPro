@@ -319,10 +319,10 @@ const en = {
   'settings.openSource': 'Source code',
   'settings.privacy': 'Privacy',
   'settings.privacyDesc':
-    'Your meter data stays in this browser.',
+    'Your meter data stays stored locally in your browser. We do not collect or share your personal meter information.',
   'settings.disclaimer': 'Disclaimer',
   'settings.disclaimerBody':
-    'Independent project, not affiliated with DESCO or NESCO. Always confirm with your meter before paying.',
+    'PrepaidPro is an independent project and is not affiliated with DESCO, NESCO, or any electricity distribution authority. Always verify your meter balance and payment details through official sources before making a payment.',
   'settings.api': 'Data source',
   'settings.apiDesc': 'This build reads {mode}.',
   'settings.apiLive': 'the official DESCO and NESCO customer portals',
@@ -332,7 +332,7 @@ const en = {
   'settings.notifThreshold': 'Alert threshold is {amount}.',
   'settings.resetNotif': 'Reset alert history',
   'settings.aboutBody':
-    'PrepaidPro keeps an eye on your prepaid electricity meters: live balance, daily usage, and a warning before you run out. Free, open source, and built for Bangladesh.',
+    'PrepaidPro helps you monitor your prepaid electricity meter with real-time balance tracking, daily usage insights, and low-balance alerts before your credit runs out. Designed to be simple, lightweight, and easy to use in Bangladesh.',
   'settings.demoActive': 'Demo mode active',
   'settings.liveActive': 'Live mode',
 
@@ -791,10 +791,10 @@ const bn = {
   'settings.openSource': 'সোর্স কোড',
   'settings.privacy': 'গোপনীয়তা',
   'settings.privacyDesc':
-    'মিটারের তথ্য এই ব্রাউজারেই থাকে।',
+    'আপনার মিটারের তথ্য শুধু এই ব্রাউজারেই সংরক্ষিত থাকে। আমরা আপনার ব্যক্তিগত মিটারের তথ্য সংগ্রহ বা শেয়ার করি না।',
   'settings.disclaimer': 'দাবিত্যাগ',
   'settings.disclaimerBody':
-    'স্বাধীন প্রকল্প, DESCO বা NESCO এর সাথে সম্পর্কিত নয়। টাকা দেওয়ার আগে মিটারে যাচাই করুন।',
+    'PrepaidPro একটি স্বাধীন প্রকল্প, DESCO, NESCO বা কোনো বিদ্যুৎ বিতরণ কর্তৃপক্ষের সাথে সম্পর্কিত নয়। পেমেন্টের আগে সবসময় সরকারি সূত্র থেকে মিটারের ব্যালেন্স ও পেমেন্টের তথ্য যাচাই করুন।',
   'settings.api': 'ডেটা সোর্স',
   'settings.apiDesc': 'এই বিল্ডে ব্যবহার হচ্ছে {mode}।',
   'settings.apiLive': 'সরকারি ডেসকো ও নেসকো কাস্টমার পোর্টাল',
@@ -804,7 +804,7 @@ const bn = {
   'settings.notifThreshold': 'সতর্কতার সীমা {amount}।',
   'settings.resetNotif': 'সতর্কতার ইতিহাস রিসেট',
   'settings.aboutBody':
-    'PrepaidPro দিয়ে আপনার প্রিপেইড বিদ্যুৎ মিটারের ব্যালেন্স, দৈনিক ব্যবহার আর কম ব্যালেন্সের সতর্কতা এক জায়গায় দেখুন। বিনামূল্যে, ওপেন সোর্স, বাংলাদেশের জন্য তৈরি।',
+    'PrepaidPro দিয়ে আপনার প্রিপেইড বিদ্যুৎ মিটার রিয়েল-টাইম ব্যালেন্স, দৈনিক ব্যবহারের হিসাব আর কম ব্যালেন্সের সতর্কতা সহ দেখতে পারবেন, ক্রেডিট শেষ হওয়ার আগেই। সহজ, হালকা, আর বাংলাদেশে ব্যবহারের জন্য তৈরি।',
   'settings.demoActive': 'ডেমো মোড চালু',
   'settings.liveActive': 'লাইভ মোড',
 
