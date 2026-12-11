@@ -687,10 +687,11 @@ export function renderSettings(ctx) {
   return h(
     'div',
     { class: 'stack' },
-    h('div', { class: 'settings-grid' }, logoCard, colorCard, dataCard),
+    h('div', { class: 'settings-grid' }, logoCard, colorCard),
     languageCard,
     alertsCard,
     demoMode ? null : descoCard,
+    dataCard,
     aboutCard,
   );
 }
